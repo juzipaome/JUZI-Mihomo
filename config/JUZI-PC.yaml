@@ -159,6 +159,18 @@ proxy-groups:
   - 美国节点
   - 全部节点
   default-selected: DIRECT
+- name: 苹果服务
+  type: select
+  proxies:
+  - DIRECT
+  - 节点选择
+  - 香港节点
+  - 日本节点
+  - 新加坡节点
+  - 美国节点
+  - 国外下载
+  - 全部节点
+  default-selected: DIRECT
 - name: 广告拦截
   type: select
   proxies:
@@ -284,6 +296,7 @@ rules:
 - RULE-SET,ai-cn,DIRECT
 - RULE-SET,douyin,DIRECT
 - RULE-SET,microsoft-cn,DIRECT
+- RULE-SET,apple-cn,DIRECT
 - DOMAIN-SUFFIX,chatgpt.com,AI
 - DOMAIN-SUFFIX,openai.com,AI
 - DOMAIN-SUFFIX,oaistatic.com,AI
@@ -303,6 +316,7 @@ rules:
 - RULE-SET,github,节点选择
 - RULE-SET,onedrive,微软服务
 - RULE-SET,microsoft,微软服务
+- RULE-SET,apple,苹果服务
 - DOMAIN-SUFFIX,dl.google.com,国外下载
 - DOMAIN-SUFFIX,dl.googleusercontent.com,国外下载
 - DOMAIN-SUFFIX,gvt1.com,国外下载
@@ -373,6 +387,13 @@ rule-providers:
     interval: 86400
     proxy: 节点选择
     url: https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/microsoft-cn.mrs
+  apple-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: 节点选择
+    url: https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/apple-cn.mrs
   ai-cn:
     type: http
     behavior: domain
@@ -415,6 +436,13 @@ rule-providers:
     interval: 86400
     proxy: 节点选择
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs
+  apple:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    proxy: 节点选择
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs
   ads:
     type: http
     behavior: domain
